@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Implementation Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Paper Implementation Generator</h1>
+            <p class="subtitle">Upload a research paper PDF and get a runnable Jupyter notebook</p>
+        </header>
+
+        <main>
+            <!-- Step 1: API Key -->
+            <div class="card" id="api-key-section">
+                <h2>1. Enter your Gemini API Key</h2>
+                <div class="input-group">
+                    <input type="password" id="api-key-input" placeholder="Paste your Gemini API key here" autocomplete="off">
+                    <button type="button" id="toggle-key" class="btn-icon" title="Toggle visibility">Show</button>
+                </div>
+                <p class="hint">Your key is used once and never stored. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key</a></p>
+            </div>
+
+            <!-- Step 2: Upload -->
+            <div class="card" id="upload-section">
+                <h2>2. Upload Research Paper</h2>
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag & drop your PDF here</p>
+                        <p class="hint">or click to browse (max 50 MB)</p>
+                    </div>
+                    <input type="file" id="file-input" accept=".pdf" hidden>
+                </div>
+                <div id="file-info" class="file-info hidden">
+                    <span id="file-name"></span>
+                    <button type="button" id="remove-file" class="btn-icon" title="Remove file">&times;</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Generate -->
+            <div class="card" id="generate-section">
+                <button type="button" id="generate-btn" class="btn-primary" disabled>Generate Notebook</button>
+            </div>
+
+            <!-- Progress -->
+            <div class="card hidden" id="progress-section">
+                <h2>Generating Notebook...</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p id="progress-message" class="progress-message">Starting...</p>
+            </div>
+
+            <!-- Download -->
+            <div class="card hidden" id="download-section">
+                <h2>Notebook Ready!</h2>
+                <p>Your implementation notebook has been generated successfully.</p>
+                <div class="button-group">
+                    <a id="download-btn" class="btn-primary" href="#" download>Download Notebook</a>
+                    <button type="button" id="reset-btn" class="btn-secondary">Generate Another</button>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div class="card hidden" id="error-section">
+                <h2>Error</h2>
+                <p id="error-message" class="error-message"></p>
+                <button type="button" id="retry-btn" class="btn-secondary">Try Again</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Google Gemini 2.0 Flash</p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
